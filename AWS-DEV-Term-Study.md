@@ -75,7 +75,7 @@
 # ASG (Auto Scaling Group)
 * Scaling the services using an auto-scaling group 
 * you can create and get rid of servers very quickly when you changed your applications or websites
-* **if your ASG is unHealthy status will terminated your EC2 instance **
+* **if your ASG is unHealthy status will terminated your EC2 instance**
 
 ### Auto Scaling Alarms
 * DOES Not Alarm CPU capacity
