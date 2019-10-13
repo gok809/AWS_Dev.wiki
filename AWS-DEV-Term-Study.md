@@ -1,4 +1,7 @@
+> **Basically, It refers to AWS Certified Developer Slides 2.0.pdf by stephane.**
+
 # IAM (Identity and Access Management)
+* **IAM is a Global Services(encompasses all regions)** 
 * One IAM User per PHYSICAL PERSON
 * One IAM Role per Application
 * IAM credentials **should NEVER BE SHARED**
@@ -44,25 +47,95 @@
 * AMIs can be built for Linux or Windows machines
 * **AMI are built for a specific AWS region**
 
-# EBS
-* Storing data on virtual drives
-
 # ELB (EC2 Load Balancer)
 * Distributing load across machines 
+* Provide SSL termination (HTTPS) for your websites
+* provide a static **DNS Name** we can use in our application
 * An ELB (EC2 Load Balancer) is a managed load balancer
   * AWS guarantees that it will be working
   * AWS takes care of upgrades, maintenance, high availability
   * AWS provides only a few configuration knobs
+
+### Health Checks
+* Health Checks are crucial for Load Balancers
+* They enable the load balancer to know if instances it forwards traffic to are available to reply to requests
 
 ### ELB 3 Types
 * Classic Load Balancer (v1 - old generation) - 2009
 * **Application Load Balancer** (v2 - new generation) - 2016
   * **Header : X-Forwarded-For**
   * **ALB support HTTP/HTTPS & Websockets protocols**
+  * **Stickiness can be enabled at the target group level**
+  * **ALB can route on based on hostname / path**
 * **Network Load Balancer** (v2 - new generation) - 2017
   * **Forward TCP traffic to your instances**
+  * **Handle millions of request per seconds**
 
 
 # ASG (Auto Scaling Group)
 * Scaling the services using an auto-scaling group 
 * you can create and get rid of servers very quickly when you changed your applications or websites
+* **if your ASG is unHealthy status will terminated your EC2 instance **
+
+### Auto Scaling Alarms
+* DOES Not Alarm CPU capacity
+* It is possible to scale an ASG based on CloudWatch alarms
+  * Metrics are computed for the overall ASG instances
+* Based on the alarm:
+  * We can create scale-out policies (increase the number of instances)
+  * We can create scale-in policies (decrease the number of instances)
+
+### Auto Scaling New Rules 
+* It is now possible to define ”better” auto scaling rules that are directly managed by EC2
+  * Target Average CPU Usage
+  * Number of requests on the ELB per instance
+  * Average Network In
+  * Average Network Out
+
+### Auto Scaling Custom Metric
+* We can auto scale based on a custom metric (ex: number of connected users)
+
+
+# EBS (Elastic Block Store)
+* Storing data on virtual drives
+
+### EBS Volume
+* **An EC2 machine loses its root volume (main drive) when it is manually terminated.** 
+* **a network drive you can attach to your instances while they run**
+* It allows your instances to persist data 
+* **It’s a network drive** (i.e. not a physical drive)
+  * It can be detached from an EC2 instance and attached to another one quickly
+* **It’s locked to an Availability Zone** (AZ)
+  * **An EBS Volume in us-east-1a cannot be attached to us-east-1b**
+* **Have a provisioned capacity** (size in GBs, and IOPS)
+  * You can increase the capacity of the drive over time
+
+* **EBS Volumes come in 4 types**
+  * GP2 (SSD): General purpose SSD volume that balances price and performance for a wide variety of workloads
+  * IO1 (SSD): Highest-performance SSD volume for mission-critical low-latency or high- throughput workloads
+  * ST1 (HDD): Low cost HDD volume designed for frequently accessed, throughput- intensive workloads
+  * SC1 (HDD): Lowest cost HDD volume designed for less frequently accessed workloads
+
+* **EBS Volume Resizing**
+  * You can resize the EBS volumes
+  * You can only increase the EBS volumes: 
+    * Size / IOPS (only in IO1)
+  * After resizing an EBS volume, you need to repartition your drive
+
+* **EBS Snapshots**
+  * Snapshots only take the actual space of the blocks on the volume
+  * If you snapshot a 100GB drive that only has 5 GB of data, then your EBS snapshot will only be 5GB
+  * Snapshots are used for :
+    * Backups
+    * Volume migration : 
+      * Resizing a volume down
+      * Changing the volume type
+      * Encrypt a volume
+    
+* **EBS Encryption**
+  * Data at rest is encrypted inside the volume
+  * All the data in flight moving between the instance and the volume is encrypted
+  * All snapshots are encrypted
+  * All volumes created from the snapshot
+  * Encryption has a minimal impact on latency
+  * EBS Encryption leverages keys from KMS (AES-256)
