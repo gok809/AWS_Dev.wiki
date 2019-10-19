@@ -168,8 +168,9 @@
 * If you created Beanstalk about Sample Files, you can see **Automatically Created Amazon S3 Bucket && Ec2 Instance** 
 
 ### Elastic Beanstalk Deployment Modes **(popular question from the exam!!)**
-* **All at once(deploy all in one go)** : fastest, but Instances aren't available to serve traffic for a bit (downtime)
-* **Rolling** : update a few instances at a time (bucket), and then move onto the next bucket once the first bucket is healthy
-* **Rolling with additional batches** : like rolling, but spins up new Instances to move the batch (so that the old application is still available)
-* **Immutable** : spins up new instances in a new ASG, deploys version to these instances, and then swaps all the instances when everything is healthy 
+* **All at once(deploy all in one go)** : fastest, but Instances aren't available to serve traffic for a bit (downtime), **No Cost**
+* **Rolling** : update a few instances at a time (bucket), and then move onto the next bucket once the first bucket is healthy, **No Cost**
+* **Rolling with additional batches** : like rolling, but spins up new Instances to move the batch (so that the old application is still available), **Small Cost, Nice for Prod environment** 
+* **Immutable** : spins up new instances in a new ASG, deploys version to these instances, and then swaps all the instances when everything is healthy, **Expensive**
 
+![](https://github.com/gok809/AWS_Dev/blob/master/Elastic%20Beanstalk%20Types%20(1).jpg)
