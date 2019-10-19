@@ -172,6 +172,16 @@
 * **Rolling** : update a few instances at a time (bucket), and then move onto the next bucket once the first bucket is healthy, **No Cost**
 * **Rolling with additional batches** : like rolling, but spins up new Instances to move the batch (so that the old application is still available), **Small Cost, Nice for Prod environment** 
 * **Immutable** : spins up new instances in a new ASG, deploys version to these instances, and then swaps all the instances when everything is healthy, **Expensive**
+* Blue / Green : 
+  * Blue : **Old Version** EnvironMent
+  * Green : **New Version** EnvironMent
+  * **Using Amazon Route 53** / Route 53 can be setup using weighted policies to redirect a little bit of traffic to the stage environment
+  * 0 DownTime and relaes Facility
+  * Using Beanstalk *Swap URLs* when done with the environment test
+  * Change domain
 
 [https://github.com/gok809/AWS_Dev/blob/master/Elastic%20Beanstalk%20Types%20(1).jpg]
+
 ![](https://github.com/gok809/AWS_Dev/blob/master/Elastic%20Beanstalk%20Types%20(1).jpg)
+
+
