@@ -167,12 +167,22 @@
 * 3. Run it
 * If you created Beanstalk about Sample Files, you can see **Automatically Created Amazon S3 Bucket && Ec2 Instance** 
 
+### Requirements and Attention when you using Beanstalk
+* **A Zip file containing your code must be deployed.**
+* All the parameters set in the Ui can be configured with code using files
+  * Requirements : 
+    * **.ebextensions/ directory in the root of source code**
+    * YAML / JSON Format
+    * .config extensions (**ex: logging.config**)
+    * Describe dependencies
+    * Each EC2 machine resolves dependencies**(SLOW)**    
+
 ### Elastic Beanstalk Deployment Modes **(popular question from the exam!!)**
 * **All at once(deploy all in one go)** : fastest, but Instances aren't available to serve traffic for a bit (downtime), **No Cost**
 * **Rolling** : update a few instances at a time (bucket), and then move onto the next bucket once the first bucket is healthy, **No Cost**
 * **Rolling with additional batches** : like rolling, but spins up new Instances to move the batch (so that the old application is still available), **Small Cost, Nice for Prod environment** 
 * **Immutable** : spins up new instances in a new ASG, deploys version to these instances, and then swaps all the instances when everything is healthy, **Expensive**
-* Blue / Green : 
+* **Blue / Green** : 
   * Blue : **Old Version** EnvironMent
   * Green : **New Version** EnvironMent
   * **Using Amazon Route 53** / Route 53 can be setup using weighted policies to redirect a little bit of traffic to the stage environment
@@ -183,5 +193,20 @@
 [https://github.com/gok809/AWS_Dev/blob/master/Elastic%20Beanstalk%20Types%20(1).jpg]
 
 ![](https://github.com/gok809/AWS_Dev/blob/master/Elastic%20Beanstalk%20Types%20(1).jpg)
+
+
+### Beanstalk with HTTPS
+* Load the SSL certificate onto the Load Balancer
+* Can be done from the Console
+* Can be done from code : .ebextensions/securelistener-alb.config
+* SSL Certificate can be  provisioned using ACM(**AWS Certificatie Manager**) or CLI
+* Must configure a security group rule to allow incoming port 443 (HTTPS Port)
+
+### Beanstalk LifeCicyle Policy
+* Elastic Beanstalk **can store at most 1000 application versions**
+* If you get 1000 over application versions , you WILL NOT BE ABLE TO DEPLOY ANYMORE
+* Based on Time : Old Versions are removed
+* Based on Space : when you have too many versions
+* Version CAN NOT DELETE NOW
 
 
