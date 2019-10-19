@@ -1,4 +1,4 @@
-> **Basically, It refers to AWS Certified Developer Slides 2.0.pdf by stephane.**
+> **Basically, It referred to AWS Certified Developer Slides 2.0.pdf by stephane.**
 
 # IAM (Identity and Access Management)
 * **IAM is a Global Services(encompasses all regions)** 
@@ -139,3 +139,37 @@
   * All volumes created from the snapshot
   * Encryption has a minimal impact on latency
   * EBS Encryption leverages keys from KMS (AES-256)
+
+
+# Elastic Beanstalk
+* is Free but you pay for the underlying instances
+
+### 3 architecture Models :
+* **Single instance deployment** : Good for dev
+* **LB + ASG (LoadBalancer, Auto Scaling Group)** : great for production or pre-production web applications
+* **ASG Only** : great for non-web apps in production (workers, etc..)
+
+### 3 Components
+* Application
+* Application version: each deployment gets assinged a version
+* Environment name (dev,test,prod..etc) : free naming 
+
+* Support for many Platforms: 
+  * Go
+  * Java
+  * .Net on IIS
+  * Node.js
+  * PHP ..
+
+### How to Elastic Beanstalk Get Started ?
+* 1. Select a Platform
+* 2. Upload an Application or Use a Sample
+* 3. Run it
+* If you created Beanstalk about Sample Files, you can see **Automatically Created Amazon S3 Bucket && Ec2 Instance** 
+
+### Elastic Beanstalk Deployment Modes **(popular question from the exam!!)**
+* **All at once(deploy all in one go)** : fastest, but Instances aren't available to serve traffic for a bit (downtime)
+* **Rolling** : update a few instances at a time (bucket), and then move onto the next bucket once the first bucket is healthy
+* **Rolling with additional batches** : like rolling, but spins up new Instances to move the batch (so that the old application is still available)
+* **Immutable** : spins up new instances in a new ASG, deploys version to these instances, and then swaps all the instances when everything is healthy 
+
