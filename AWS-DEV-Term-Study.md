@@ -1,4 +1,6 @@
-> **Basically, It referred to AWS Certified Developer Slides 2.0.pdf by stephane.**
+> **This Wiki is referred to AWS Certified Developer Slides 2.0.pdf by stephane.**
+> **이 문서는 Stephane의 AWS Certified Developer Slides 2.0.pdf을 참조하고 있습니다.**
+> **한글번역 및 각 시스템별 사용방법에 대해서는 추후에 업로드할 예정입니다.**
 
 # IAM (Identity and Access Management)
 * **IAM is a Global Services(encompasses all regions)** 
