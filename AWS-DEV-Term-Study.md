@@ -143,6 +143,116 @@
   * EBS Encryption leverages keys from KMS (AES-256)
 
 
+# Route 53 (is Not much used in AWS Certification Developer Exam)
+* **is a Managed DNS**(Domain Name System)
+* DNS is collection of rules and records which helps clients understand how to reach a server through URLs
+* The Most Common Records are :
+  * A : Url to IPv4
+  * AAAA: URL to IPv6
+  * CNAME : URL to URL
+  * Alias : URL to AWS resource
+    * Alias records over CNAME for AWS resources
+
+
+
+# RDS 
+* stands for **Relational Database Service**
+* managed DB service for DB use SQL as a query language.
+* Postgres/ Oracle / Mysql / MariaDB / MSSQL / Aurora(AWS Proprietary database)
+
+### Advantage over using RDS versus deploying DB on EC2
+* YOU CAN NOT SSH INTO YOUR INSTANCES
+* Continuous backups and restore to specific timestamp (Point in Time Restore)
+* Monitoring dashboards
+* Read replicas for improved read performance
+  * **Replication is ASYNC**
+* Multi AZ setup for DR(Disaster Recovery)
+  * **SYNC replication**
+  * **Increase Availability**
+  * Not used for scaling 
+* Maintenance windows for upgrades
+* Scaling capability
+
+### RDS Backups 
+* Automatically enalbed in RDS
+* Automated backups 
+  * Capture transaction logs in real time
+  * 7 days retention
+  * Daliy full snapshot of the database
+* DB Snapshots
+  * Manually triggered by the user
+* Retention of backup for as long as you want
+
+
+### RDS Encryption
+* AWS KMS -AES-256 encryption
+* SSL certificates to encrypt data to RDS in flight
+* To ENFORCE SSL :
+  * PostgreSQL : rds,force_ssl =l in the AWS RDS Console(Parameter Groups)
+  * **MySQL : **GRANT USAGE ON *.* TO 'mysqluser'@'%' REQUIRE SSL;**
+* To CONNECT using SSL : 
+  * Provide the SSL Trust certicate (can be download from AWS)
+  * Provide SSL options when connecting to database
+
+
+### RDS Security
+* RDS are usually **deployed whithin a private subnet**, not in a public one 
+* RDS Security works by leveraging security groups (the same concept as for EC2)
+  * who can **communicate** with RDS
+* IAM POLICIES help control **who can manage AWS RDS**
+* can be used  to login to the database 
+
+
+### RDS vs Aurora
+* **Aurora**
+  * is a proprietary technology from AWS (NOT OPEN SOURCED)
+  * storage automatically grows in increments of 10GB, up to 64TB
+  * can habe I 5 replicas while MYSQL has 5m and the replication process is faster
+  * Aurora costs morre than RDS (more 20%)
+  * AWS cloud optimized and claims 5x performance improvement
+* Postgres and MYSQL are both supported as Aurora DB 
+
+
+# ElasticCache
+* get managed Redis or Memcached
+* Helps reduce load off of databased for read intensiv workloads
+* Helps make your application stateless
+* ElastiCache is helpful for read-heavy application workloads
+* Compute-intensive worloads
+
+![RDS and Session](https://github.com/gok809/AWS_Dev/blob/master/ElastiCache.jpg)
+
+### Redis 
+* in-memory **key-value** store
+* super low ltency
+* Cache survive reboots by default
+* Multi AZ with Automatic Failover for disaster recovery if you don't want to lose your cache data
+
+### Memcahced
+* im-memory **object** store
+* Cache doesn't survive reboots
+
+### ElastiCache Patterns
+* Lazy Loading
+  * Load Only When Necessary
+* Write Through
+  * Add or Update Cache when databse is updated
+ 
+
+# AWS VPC (Tips: VPS & Regions aren't much asked dev certification at exam)
+* Within a Region, you're able to create VPCs(Virtula PRivate Cloud)
+### Public Subnets
+* Load Balancers
+* Static Websites
+* Files
+* Public Authentication Layers
+### Private Subnets usually contains
+* Web application servers
+* Database
+
+
+
+
 # Elastic Beanstalk
 * is Free but you pay for the underlying instances
 
@@ -212,3 +322,83 @@
 * Version CAN NOT DELETE NOW
 
 
+
+# CodeCommit 
+* **Version Control** is the ability to understand the various changeds that happend to the code over time
+
+### CodeCommit Security
+* Auth in Git
+  * SSH Keys : AWS Users can configure SSH keys in their IAM Console
+  * HTTPS : Done through the AWS CLI Authentication helper or Generating HTTPS credntials
+  * MFA(Multi Factor Authentication) : can be enabled for extra safety
+  * IAM Policies manage user /roles rights to repositories
+* Encrpytion
+  * using KMS
+  * Encrypted in transit (can only use HTTPS or SSH - both secure)
+* Cross Account access
+  * **DO NOT SHARE SSH KEYS, AWS Crednetials**
+  * Use IAM ROLE in your AWS Account and use AWS STS
+
+### CodeCommit vs GitHub
+* **Similarities**
+  * Both are git repositories
+  * Both support code review
+  * GitHub and CodeCommit can be integrated with AWS CodeBuild
+  * Both supprot HTTPS and SSH method of Authentication
+* **Differences**
+  * Security
+    * GitHub : Github Users
+    * CodeCommit : AWS IAM users & roles
+  * Hosted
+    * Github : hosted by Github
+    * Github Enterpirese : self hosted on your servers
+    * CodeCommit : managed & hosted by AWS
+  * UI
+    * Github UI is fully featured
+
+### CodeCommit Notifiations
+* **AWS SNS or AWS Lambda or AWS CloudWatch Event Rules**
+  * **AWS SNS or AWS Lambda** 
+    * Deletion of branches
+    * Trigger for pushes that happens in master branch
+    * Notify external Build System
+    * Trigger AWS Lambda function to perform codebase analysis
+  * **CloudWatch EventRules**
+    * Trigger for pulll request updates (created/updated/deleted/commented)
+    * Commit comment events
+    * goes into an SNS topic
+
+
+# CodePipeline
+* Source: GitHub / CodeCommit / Amazone S3
+* Build : CodeBuild / Jenkins / etc..
+* Load Testing : 3rd party tools
+* Deploy : AWS CodeDeploy / Beanstalk / CouldFormation /ECS ..
+* Visual WorkFlow
+* Continuous Delivery
+
+### CodePipeline Troubleshooting
+* **AWS CloudWatch Events** which can in return create SNS Notifications
+
+# CodeBuild
+* Build instructions can be definded in code (**buildspec.yml file must be at the ROOT of your code**)
+* Output logs to Amazon S3 & AWS CloudWatch Logs
+* CloudWatch Alarms to detect failed builds and trigger notifiocations
+* CloudWatch Events/ AWS Lambad as a Glue
+* SNS Notifications
+* **Builds can be defined within CodePipeline or CodeBuild itself**
+
+### CodeBuild BuildSpec
+* Phases
+  * Install : install dependencies you may need for your build
+  * Pre build : final commands to execute before build
+  * **Build : actual build commands**
+  * Post build : finishing touches (zip output for ex)
+
+# CodeDeploy
+* **Each EC2 Machine (or On Premise machine) must be running the CodeDeploy Agent**
+* the agent is continuously polling AWS CodeDeploy for work to do
+* CodeDeploy sends **appspec.yml** file
+* Application is pulled from Github
+* Ec2 will run the deployment instructions
+* CodeDeploy Agent will report of success / fauilure of deployment on the instance
