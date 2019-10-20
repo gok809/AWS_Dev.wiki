@@ -402,3 +402,29 @@
 * Application is pulled from Github
 * Ec2 will run the deployment instructions
 * CodeDeploy Agent will report of success / fauilure of deployment on the instance
+
+# CodeStar
+* Helps quickly create "CICD-Redy" , project for EC2, Lambda, Beanstalk
+* Issue Tracking integration with : JIRA / GitHub Issues
+
+# CloudFormation
+* is a declarative way of outlining your AWS infrastructure, for any resources
+* Then CloudFormation creates those for you, in the **right order**, with the **exact configuration** that you specify
+
+### CloudFormation Building Blocks
+* Templates components
+  * 1.**Resources: Your AWS Resources declared in the template (MANDATORY)**
+  * 2. Paramters : the dynamic inputs ofr your template
+  * 3. Mappings the static variables for your template
+  * 4. Output : References to what has been created
+  * 5. Conditionals : List of conditions to perform resource creation
+  * Metadata
+
+# YAML Crash Course
+* **JSON is horrible for CF(CloudFormation)**
+  * YAML Attributes
+    * Key, Values
+    * Nested Obj
+    * Support Arrays
+    * Multi line strings
+    * Can include comments
