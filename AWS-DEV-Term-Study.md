@@ -213,7 +213,7 @@
 * Postgres and MYSQL are both supported as Aurora DB 
 
 
-# ElasticCache
+# ElastiCache
 * get managed Redis or Memcached
 * Helps reduce load off of databased for read intensiv workloads
 * Helps make your application stateless
